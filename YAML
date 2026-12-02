@@ -1,0 +1,30 @@
+name: Sync to NotebookLM
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica i file del repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa notebooklm-py
+        run: pip install notebooklm-py
+
+      - name: Carica i documenti su NotebookLM
+        env:
+          NOTEBOOKLM_AUTH_JSON: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
+          NOTEBOOK_ID: ${{ secrets.NOTEBOOK_ID }}
+        run: |
+          mkdir -p ~/.notebooklm/profiles/default
+          echo "$NOTEBOOKLM_AUTH_JSON" > ~/.notebooklm/profiles/default/storage_state.json
+          find . -name "*.md" -exec notebooklm source add --notebook "$NOTEBOOK_ID" {} +
