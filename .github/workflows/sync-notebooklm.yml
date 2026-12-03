@@ -30,8 +30,3 @@ jobs:
             echo "Caricamento di: $file"
             notebooklm source add "$file" || true
           done
-
-        run: |
-          mkdir -p ~/.notebooklm/profiles/default
-          echo "$NOTEBOOKLM_AUTH_JSON" > ~/.notebooklm/profiles/default/storage_state.json
-          find . -name "*.md" -exec notebooklm source add --notebook "$NOTEBOOK_ID" {} +
