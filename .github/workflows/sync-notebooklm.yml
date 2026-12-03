@@ -22,9 +22,11 @@ jobs:
 
       - name: Carica i documenti su NotebookLM
         env:
-          NOTEBOOKLM_AUTH_JSON: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
+          AUTH_B64: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
           NOTEBOOK_ID: ${{ secrets.NOTEBOOK_ID }}
         run: |
+          mkdir -p ~/.notebooklm/profiles/default
+          echo "$AUTH_B64" | base64 -d > ~/.notebooklm/profiles/default/storage_state.json
           notebooklm use "$NOTEBOOK_ID"
           find . -maxdepth 3 -type f \( -name "*.md" -o -name "*.txt" -o -name "*.pdf" \) -print0 | while IFS= read -r -d '' file; do
             echo "Caricamento di: $file"
