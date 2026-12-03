@@ -22,7 +22,7 @@ jobs:
 
       - name: Carica i documenti su NotebookLM
         env:
-          AUTH_B64: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
+          AUTH_B64: ${{ secrets.NB_AUTH }}
           NOTEBOOK_ID: ${{ secrets.NOTEBOOK_ID }}
         run: |
           mkdir -p ~/.notebooklm/profiles/default
